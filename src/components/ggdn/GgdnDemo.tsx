@@ -132,9 +132,12 @@ export default function GgdnDemo() {
     setPlaying((p) => !p);
   };
 
-  const onFolder = (e: ChangeEvent<HTMLInputElement>) => {
+  // Add the chosen videos, matched to clips by file name. With `forClip`, a single file is used for that clip whatever its name.
+  const onFiles = (e: ChangeEvent<HTMLInputElement>, forClip?: Clip) => {
     const m = new Map(files);
-    for (const f of Array.from(e.target.files ?? [])) if (/\.(mp4|webm|mov)$/i.test(f.name)) m.set(f.name.toLowerCase(), f);
+    const picked = Array.from(e.target.files ?? []);
+    if (forClip && picked[0]) m.set(forClip.video.toLowerCase(), picked[0]);
+    else for (const f of picked) m.set(f.name.toLowerCase(), f);
     setFiles(m);
     e.target.value = "";
   };
@@ -167,11 +170,13 @@ export default function GgdnDemo() {
           ))}
         </div>
         <label className={s.load}>
-          Load videos from this computer
-          <input type="file" multiple webkitdirectory="" onChange={onFolder} />
+          Choose video files
+          <input type="file" multiple accept="video/*,.mp4,.mov,.webm" onChange={(e) => onFiles(e)} />
         </label>
         <span className={s.hint}>
-          {files.size ? `${matched} of ${clips.length} clips have a video` : "Videos stay on your computer and are never uploaded."}
+          {files.size
+            ? `${matched} of ${clips.length} clips have a video`
+            : "Pick only the clips you want to show. Videos play in your browser and are never uploaded."}
         </span>
       </div>
 
@@ -233,6 +238,10 @@ export default function GgdnDemo() {
                   <div className={s.novideo}>
                     <strong>{clip.video}</strong>
                     <span>Video not loaded. Results still play on the timeline.</span>
+                    <label className={s.load}>
+                      Choose this clip&apos;s video
+                      <input type="file" accept="video/*,.mp4,.mov,.webm" onChange={(e) => onFiles(e, clip)} />
+                    </label>
                   </div>
                 )}
                 <div className={`${s.badge} ${isGram ? s.badgeGram : s.badgeEmo}`} aria-live="polite">
