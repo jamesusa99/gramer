@@ -43,6 +43,7 @@
 .video video { width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
 .novideo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; height: 100%; padding: 1rem; text-align: center; color: #c9d6de; font-size: .8125rem; }
 .novideo strong { font-family: ui-monospace, monospace; color: #fff; }
+.novideo .load { margin-top: .5rem; }
 .badge { position: absolute; left: .75rem; top: .75rem; padding: .3rem .65rem; font-size: .8125rem; font-weight: 600; color: #fff; border-radius: 999px; transition: background .15s; }
 .badgeGram { background: #b8701f; }
 .badgeEmo { background: var(--teal, #0f7c7c); }
