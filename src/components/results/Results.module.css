@@ -1,0 +1,60 @@
+.section { scroll-margin-top: 4rem; color: var(--ink, #12202b); }
+.inner { max-width: 72rem; margin: 0 auto; padding: 5rem 1.25rem; }
+.eyebrow { margin: 0; font-size: .75rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--teal, #0f7c7c); }
+.heading { margin: .75rem 0 0; font-size: clamp(1.875rem, 4vw, 2.25rem); line-height: 1.15; letter-spacing: -.025em; }
+.intro { margin: .75rem 0 0; max-width: 42rem; color: var(--ink-soft, #3a4f5c); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: 2.5rem; }
+.toggle { display: flex; border: 1px solid var(--line, #d5e0e7); border-radius: 6px; overflow: hidden; }
+.toggle button { padding: .5rem 1rem; font: inherit; font-size: .875rem; color: var(--ink-soft, #3a4f5c); background: #fff; border: 0; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--ink, #12202b); color: #fff; }
+.toggle button:focus-visible { outline: 2px solid var(--teal, #0f7c7c); outline-offset: -2px; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: .875rem; color: var(--ink-soft, #3a4f5c); }
+.legend li { display: flex; align-items: center; gap: .5rem; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; }
+
+.base { background: #6a9ae2; }
+.tuned { background: #007f62; }
+.part { background: #8a9ba8; }
+.ours { background: #c47a24; }
+
+.charts { display: grid; gap: 1rem; margin-top: 1.5rem; }
+@media (min-width: 60rem) { .charts { grid-template-columns: 1fr 1fr; } }
+.card { margin: 0; min-width: 0; padding: 1.25rem; background: var(--paper, #f7fafb); border: 1px solid var(--line, #d5e0e7); }
+.title { font-size: 1.125rem; font-weight: 600; }
+.title span { margin-left: .25rem; font-size: .875rem; font-weight: 400; color: var(--ink-soft, #3a4f5c); }
+.scroll { overflow-x: auto; }
+.plot { position: relative; height: 14rem; margin: 2rem 0 2.75rem 2rem; }
+.grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line, #d5e0e7); }
+.grid span { position: absolute; right: 100%; margin-right: .5rem; transform: translateY(-50%); font-size: .75rem; color: var(--ink-soft, #3a4f5c); }
+.groups { position: absolute; inset: 0; display: flex; justify-content: space-around; }
+.group { position: relative; flex: 1; display: flex; justify-content: center; gap: 2px; }
+.label { position: absolute; top: 100%; left: 0; right: 0; padding: .5rem 2px 0; text-align: center; font-size: .75rem; line-height: 1.2; }
+.slot { position: relative; width: 28px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.slot:focus-visible { outline: 2px solid var(--teal, #0f7c7c); }
+.bar { width: 24px; flex: none; border-radius: 4px 4px 0 0; }
+.slot:hover .bar { filter: brightness(.9); }
+.value { position: relative; z-index: 1; background: var(--paper, #f7fafb); font-size: .6875rem; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.pending { margin-bottom: 4px; font-size: .75rem; color: var(--ink-soft, #3a4f5c); }
+.tip { display: none; position: absolute; z-index: 2; top: 8px; left: 50%; transform: translateX(-50%); padding: .5rem .75rem; white-space: nowrap; font-size: .75rem; line-height: 1.4; color: #fff; background: var(--ink, #12202b); border-radius: 4px; pointer-events: none; }
+.tip b { display: block; font-size: .875rem; }
+.slot:hover .tip, .slot:focus-visible .tip { display: block; }
+.group:last-of-type .slot:last-of-type .tip { left: auto; right: 0; transform: none; }
+
+.note { margin: 0; font-size: .8125rem; line-height: 1.45; color: var(--ink-soft, #3a4f5c); }
+.footnote { margin: 1.5rem 0 0; max-width: 48rem; font-size: .875rem; color: var(--ink-soft, #3a4f5c); }
+
+.subheading { margin: 4rem 0 0; font-size: 1.5rem; letter-spacing: -.025em; }
+
+.details { margin-top: 1.5rem; font-size: .875rem; }
+.details summary { cursor: pointer; color: var(--teal-deep, #0a5c5c); }
+.details table { width: 100%; margin-top: 1rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.details th, .details td { padding: .5rem; text-align: left; border-bottom: 1px solid var(--line, #d5e0e7); }
+
+@media (max-width: 40rem) {
+  .card { padding: 1rem .75rem; }
+  .plot { margin-left: 1.75rem; }
+  .slot { width: 25px; }
+  .bar { width: 20px; }
+  .label { font-size: .625rem; }
+}
