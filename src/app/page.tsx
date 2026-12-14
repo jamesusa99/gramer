@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FACE_MODELS } from "@/lib/models";
 import { EMOTIONS } from "@/lib/types";
 import Results from "@/components/results/Results";
+import GgdnResults from "@/components/ggdn-results/GgdnResults";
 
 export default function Home() {
   return (
@@ -172,6 +173,7 @@ export default function Home() {
         </div>
       </section>
       <Results />
+      <GgdnResults />
 
       <footer className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-10 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>GRAMER · research prototype · mock inference until models are wired</p>
