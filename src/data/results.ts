@@ -1,5 +1,5 @@
 // 实验结果数据 / Experiment results: edit numbers here only.
-// 来源 / Source: Progress 文件夹 10.30、11.19、12.04、12.09 的汇报
+// 来源 / Source: Progress 文件夹 10.30、11.19、12.04、12.09 的汇报；EmoAffectNet 与 Qwen 的补充数据（12.13）
 //
 // 每组是 [Accuracy, Macro-F1, Weighted F1]，单位 %。没测的写 null，网页显示 "n/a"，不会画成 0。
 
@@ -31,10 +31,10 @@ export const results: ResultSet[] = [
     models: [
       { name: "ViT-B-16", base: [52.7, 48.5, 54.8], fineTuned: [55.4, 50.3, 58.0] },
       { name: "Swin-FER", base: [44.6, 42.4, 47.5], fineTuned: [60.7, 57.7, 61.2] },
-      { name: "EmoAffectNet", base: [44.7, 43.5, 49.2], fineTuned: [81.6, 72.9, 80.7] },
+      { name: "EmoAffectNet", base: [64.5, 48.3, 59.0], fineTuned: [81.6, 72.9, 80.7] },
       { name: "Qwen2.5-VL-3B", base: [21.8, 22.8, 16.7], fineTuned: [75.1, 62.9, 73.8] },
     ],
-    note: "ViT-B-16 and Swin-FER were fine-tuned on FePh (German Sign Language) instead of eJSL, and count surprise as neutral. The EmoAffectNet original score merges its 7-class predictions into 3.",
+    note: "ViT-B-16 and Swin-FER were fine-tuned on FePh (German Sign Language) instead of eJSL, and count surprise as neutral.",
   },
   {
     dataset: "EmoSign",
@@ -42,8 +42,8 @@ export const results: ResultSet[] = [
     models: [
       { name: "ViT-B-16", base: [13.7, 11.5, 14.5], fineTuned: [12.4, 9.9, 8.3] },
       { name: "Swin-FER", base: [13.9, 11.6, 14.6], fineTuned: [19.6, 16.9, 15.7] },
-      { name: "EmoAffectNet", base: [22.3, null, null], fineTuned: [46.6, null, null] },
-      { name: "Qwen2.5-VL-3B", base: [18.7, null, null], fineTuned: [44.6, null, null] },
+      { name: "EmoAffectNet", base: [22.3, 11.4, 15.7], fineTuned: [46.6, 19.6, 29.0] },
+      { name: "Qwen2.5-VL-3B", base: [18.7, 10.2, 12.6], fineTuned: [44.6, 14.9, 24.6] },
     ],
     note: "ViT-B-16 and Swin-FER are scored per frame. EmoAffectNet and Qwen accuracy counts a hit when the first choice matches the emotion Deaf annotators rated highest.",
   },
@@ -53,7 +53,7 @@ export const results: ResultSet[] = [
     models: [
       { name: "ViT-B-16", base: [38.5, 27.3, 35.0], fineTuned: [46.2, 44.1, 46.7] },
       { name: "Swin-FER", base: [30.8, 28.7, 17.3], fineTuned: [23.1, 22.2, 23.1] },
-      { name: "EmoAffectNet", base: [null, null, null], fineTuned: [39.4, 39.0, 40.1] },
+      { name: "EmoAffectNet", base: [45.1, 31.4, 35.2], fineTuned: [39.4, 39.0, 40.1] },
       { name: "Qwen2.5-VL-3B", base: [40.9, 40.0, 39.5], fineTuned: [43.0, 39.5, 41.6] },
     ],
     note: "ViT-B-16 and Swin-FER were fine-tuned on FePh (German Sign Language) and tested on only 13 clips, so their scores are very uncertain.",
