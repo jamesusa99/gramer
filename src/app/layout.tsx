@@ -23,8 +23,10 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "GRAMER — Grammar-aware multimodal emotion recognition",
+  // description:
+  //   "Upload ASL signing video to translate, compare facial emotion models, and fuse face + hand cues.",
   description:
-    "Upload ASL signing video to translate, compare facial emotion models, and fuse face + hand cues.",
+    "Emotion recognition in sign language: facial emotion models, face + hand fusion, and GGDN, which separates grammar markers from emotion.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
