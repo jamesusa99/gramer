@@ -25,9 +25,13 @@ export default function Home() {
               Seeing emotion in American Sign Language.
             </h1>
             <p className="animate-rise-delay-2 mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+              {/* Translation is turned off. Previous text:
               Upload a signing video, translate it, compare facial emotion models
               before and after fine-tuning, then fuse face and hand motion into one
-              affective reading.
+              affective reading. */}
+              Compare facial emotion models before and after fine-tuning, fuse face
+              and hand motion, and use our GGDN model to tell grammar markers apart
+              from emotion.
             </p>
             <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
               <Link
@@ -99,29 +103,39 @@ export default function Home() {
           Pipeline
         </p>
         <h2 className="mt-3 font-display text-3xl tracking-tight text-ink sm:text-4xl">
-          Three steps on one video
+          {/* Three steps on one video */}
+          Three ways to read emotion in signing
         </h2>
         <p className="mt-3 max-w-2xl text-ink-soft">
-          Each stage is an independent API so you can swap in real translation and
-          emotion models without rewriting the UI.
+          {/* Each stage is an independent API so you can swap in real translation and
+          emotion models without rewriting the UI. */}
+          We start with the face alone, then add the hands, and finally separate
+          grammatical facial markers from emotion with our grammar–emotion
+          decoupling network (GGDN).
         </p>
 
         <ol className="mt-10 grid gap-4 md:grid-cols-3">
           {[
+            // Translation is turned off. Uncomment to bring the step back.
+            // {
+            //   n: "01",
+            //   title: "Translate",
+            //   body: "Your ASL translation model turns the clip into readable text.",
+            // },
             {
               n: "01",
-              title: "Translate",
-              body: "Your ASL translation model turns the clip into readable text.",
-            },
-            {
-              n: "02",
               title: "Face emotion",
               body: "Four facial models — two frame-based, two video — each with base and fine-tuned variants for side-by-side comparison.",
             },
             {
-              n: "03",
+              n: "02",
               title: "Face + hands",
               body: "Fuse facial expression with hand trajectory and tempo into a single emotion category.",
+            },
+            {
+              n: "03",
+              title: "GGDN: grammar vs emotion",
+              body: "Our grammar-gated decoupling network spots frames where the face marks grammar, such as a question, and gives them less weight when deciding the emotion.",
             },
           ].map((item) => (
             <li key={item.n} className="border border-line bg-white/65 p-5">
@@ -177,7 +191,7 @@ export default function Home() {
 
       <footer className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-10 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>GRAMER · research prototype · mock inference until models are wired</p>
-        <p className="font-mono text-xs">/api/translate · /api/face-emotion · /api/multimodal</p>
+        <p className="font-mono text-xs">{/* /api/translate · */}/api/face-emotion · /api/multimodal</p>
       </footer>
     </main>
   );
